@@ -1,6 +1,6 @@
-# Ignore Terraform binaries and state
-terraform/.terraform/
-*.tfstate
-*.tfstate.backup
-*.zip
-
+echo ".terraform/" >> .gitignore
+echo "*.tfstate" >> .gitignore
+echo "*.zip" >> .gitignore
+git add .gitignore
+git commit -m "Ignore Terraform binaries and state"
+git push origin main
