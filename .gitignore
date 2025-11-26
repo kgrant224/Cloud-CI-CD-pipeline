@@ -1,0 +1,6 @@
+# Ignore Terraform binaries and state
+terraform/.terraform/
+*.tfstate
+*.tfstate.backup
+*.zip
+
