@@ -1,0 +1,21 @@
+plugin: amazon.aws.aws_ec2
+
+regions:
+  - us-east-2
+
+filters:
+  instance-state-name: running
+
+keyed_groups:
+  - key: tags.Name
+    prefix: ""
+    sanitize: true
+
+compose:
+  ansible_host: public_ip_address
+  ansible_user: ubuntu
+  ansible_private_key_file: /home/ansible/aws_keys/ansible-key.pem
+
+
+
+

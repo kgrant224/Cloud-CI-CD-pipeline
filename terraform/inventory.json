@@ -1,0 +1,12 @@
+{
+  "blue_web_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "18.220.191.2"
+  },
+  "green_web_ip": {
+    "sensitive": false,
+    "type": "string",
+    "value": "3.143.219.216"
+  }
+}

@@ -1,0 +1,19 @@
+- name: Deploy app to Blue/Green
+  hosts: blue,green
+  become: true
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install Nginx
+      apt:
+        name: nginx
+        state: present
+
+    - name: Deploy a simple index.html
+      copy:
+        dest: /var/www/html/index.html
+        content: "<h1>Deployed via CI/CD</h1>"
+

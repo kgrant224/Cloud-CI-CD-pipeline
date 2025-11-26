@@ -1,0 +1,19 @@
+stages:
+  - deploy
+
+deploy:
+  stage: deploy
+  image: hashicorp/terraform:1.6.0
+  before_script:
+    - apk add --no-cache python3 py3-pip openssh bash git
+    - pip3 install --upgrade pip
+    - pip3 install ansible
+    - mkdir -p ~/.ssh
+    - echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_rsa
+    - chmod 600 ~/.ssh/id_rsa
+    - eval $(ssh-agent -s)
+    - ssh-add ~/.ssh/id_rsa
+  script:
+    - bash scripts/deploy.sh
+  only:
+    - main

@@ -1,0 +1,46 @@
+---
+- name: Test Blue and Green Servers + deploy sample app
+  hosts: blue,green
+  become: true
+
+  vars:
+    sample_index_content: |
+      <html>
+      <head><title>Blue/Green Demo</title></head>
+      <body>
+        <h1>Deployed by Ansible - {{ inventory_hostname }}</h1>
+        <p>Environment tag: {{ hostvars[inventory_hostname].ansible_host }}</p>
+      </body>
+      </html>
+
+  tasks:
+
+    - name: Update apt cache
+      ansible.builtin.apt:
+        update_cache: yes
+        cache_valid_time: 3600
+
+    - name: Ensure nginx is installed
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+
+    - name: Ensure nginx service is enabled and started
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Deploy sample index.html
+      ansible.builtin.copy:
+        dest: /var/www/html/index.html
+        content: "{{ sample_index_content }}"
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Open firewall (ufw) if present - allow http
+      shell: |
+        if command -v ufw >/dev/null 2>&1; then
+          ufw allow 80 || true
+        fi

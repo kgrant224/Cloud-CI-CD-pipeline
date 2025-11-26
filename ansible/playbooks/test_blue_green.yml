@@ -1,0 +1,6 @@
+- name: Test Blue and Green Servers
+  hosts: blue,green
+  tasks:
+    - name: Ping server
+      ansible.builtin.ping:
+

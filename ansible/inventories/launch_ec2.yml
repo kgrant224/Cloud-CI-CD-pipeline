@@ -1,0 +1,29 @@
+---
+- name: Launch EC2 instances
+  hosts: localhost
+  gather_facts: no
+  tasks:
+    - name: Launch Blue web server
+      amazon.aws.ec2_instance:
+        name: blue-web
+        key_name: ansible-key
+        instance_type: t3.micro
+        image_id: ami-0f5fcdfbd140e4ab7
+        region: us-east-2
+        wait: yes
+        count: 1
+        tags:
+          Role: webserver
+
+    - name: Launch Green web server
+      amazon.aws.ec2_instance:
+        name: green-web
+        key_name: ansible-key
+        instance_type: t3.micro
+        image_id: ami-0f5fcdfbd140e4ab7
+        region: us-east-2
+        wait: yes
+        count: 1
+        tags:
+          Role: webserver
+
